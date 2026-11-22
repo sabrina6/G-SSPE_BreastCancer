@@ -1,0 +1,661 @@
+{
+  "_comment": "Exact settings of the experiments reported in the paper. 'glove_grid' is the list of GloVe configurations compared in the inner validation of each outer fold; 'selected_per_outer_fold' is the configuration chosen (for information, it is re-selected when the code is run). x_max: an integer is a fixed value, 'pXX' is the XX-th percentile of the training co-occurrence counts.",
+  "common": {
+    "seed": 0,
+    "n_outer": 5,
+    "n_inner": 5,
+    "max_inner_folds": 1,
+    "kmeans_epochs": 3,
+    "soft_beta": 1.0,
+    "soft_sigma_sample": 20000,
+    "soft_min_weight": 0.01,
+    "glove_epochs": 50,
+    "glove_lr": 0.05,
+    "glove_optimizer": "AdaGrad (glove-python)",
+    "glove_seed": 0,
+    "svm_grid": [
+      {
+        "C": 100,
+        "gamma": 0.0001
+      }
+    ],
+    "class_weight": "balanced",
+    "tie_tolerance": 0.005,
+    "patch": {
+      "size": 48,
+      "layout": "regular grid covering the whole 700x460 image",
+      "grid": [
+        10,
+        15
+      ],
+      "resize": "none (native 48x48 input)",
+      "backbone": "torchvision ResNet-50 (v1.5 architecture) with ImageNet weights ResNet50_Weights.IMAGENET1K_V2, global average pooling, 2048-d, stored as float16"
+    },
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 12345,
+      "stratified_by_patient_class": true,
+      "alpha": 0.05
+    }
+  },
+  "protocols": {
+    "40": {
+      "k_grid": [
+        700
+      ],
+      "soft_m": 4,
+      "glove_grid": [
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 150,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 4,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 6,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 9,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 10,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 14,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.75
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1
+        }
+      ],
+      "selected_per_outer_fold": [
+        {
+          "outer_fold": 0,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 1,
+          "k": 700,
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 2,
+          "k": 700,
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 3,
+          "k": 700,
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 4,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        }
+      ]
+    },
+    "100": {
+      "k_grid": [
+        700
+      ],
+      "soft_m": 3,
+      "glove_grid": [
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5
+        }
+      ],
+      "selected_per_outer_fold": [
+        {
+          "outer_fold": 0,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 1,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 2,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 3,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 4,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        }
+      ]
+    },
+    "200": {
+      "k_grid": [
+        700
+      ],
+      "soft_m": 3,
+      "glove_grid": [
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 300,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 4,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 6,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 9,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 14,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.75
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1
+        }
+      ],
+      "selected_per_outer_fold": [
+        {
+          "outer_fold": 0,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 1,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 2,
+          "k": 700,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 3,
+          "k": 700,
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 4,
+          "k": 700,
+          "dim": 250,
+          "radius": 14,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        }
+      ]
+    },
+    "400": {
+      "k_grid": [
+        1000
+      ],
+      "soft_m": 3,
+      "glove_grid": [
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 300,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 4,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 6,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 9,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 14,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.75
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1
+        }
+      ],
+      "selected_per_outer_fold": [
+        {
+          "outer_fold": 0,
+          "k": 1000,
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 1,
+          "k": 1000,
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 2,
+          "k": 1000,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 3,
+          "k": 1000,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 4,
+          "k": 1000,
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        }
+      ]
+    },
+    "MI": {
+      "k_grid": [
+        2500
+      ],
+      "soft_m": 3,
+      "glove_grid": [
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 150,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 4,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 6,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 7,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 9,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 14,
+          "x_max": "100",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p75",
+          "alpha": 0.5
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 0.75
+        },
+        {
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1
+        }
+      ],
+      "selected_per_outer_fold": [
+        {
+          "outer_fold": 0,
+          "k": 2500,
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 1,
+          "k": 2500,
+          "dim": 250,
+          "radius": 1,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 2,
+          "k": 2500,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "p50",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 3,
+          "k": 2500,
+          "dim": 250,
+          "radius": 3,
+          "x_max": "100",
+          "alpha": 1,
+          "C": 100,
+          "gamma": 0.0001
+        },
+        {
+          "outer_fold": 4,
+          "k": 2500,
+          "dim": 250,
+          "radius": 2,
+          "x_max": "100",
+          "alpha": 0.5,
+          "C": 100,
+          "gamma": 0.0001
+        }
+      ]
+    }
+  }
+}

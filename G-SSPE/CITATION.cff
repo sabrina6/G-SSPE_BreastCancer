@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "G-SSPE: Semantically Similar Patch Representation using Deep Features and GloVe embeddings"
+authors:
+  - family-names: "[Family name]"
+    given-names: "[Given name]"
+license: MIT
+repository-code: "https://github.com/[user]/G-SSPE"
+preferred-citation:
+  type: article
+  title: "G-SSPE: Semantically Similar Patch Representation using Deep Features and GloVe embeddings: Application to Breast Cancer Image Classification"
+  authors:
+    - family-names: "[Family name]"
+      given-names: "[Given name]"
+  journal: "International Journal of Signal and Imaging Systems Engineering"
+  year: 2026

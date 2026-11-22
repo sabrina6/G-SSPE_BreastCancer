@@ -1,0 +1,10 @@
+name: gsspe
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.10
+  - pip
+  - compilers          # C/C++ compiler for glove-python
+  - pip:
+      - -r requirements.txt
